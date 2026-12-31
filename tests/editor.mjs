@@ -1,3 +1,4 @@
+import { adminImages } from "./images.mjs";
 import { chromium, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -20,6 +21,7 @@ const save = (page) =>
 const open = async (page, path) => {
   await page.goto(origin + path, { waitUntil: "domcontentloaded" });
 };
+const previews = new WeakMap();
 const capture = async (page, state) => {
   const name = page.viewportSize().width + "-" + state;
   await page.evaluate(() => document.fonts.ready);
@@ -40,6 +42,11 @@ const capture = async (page, state) => {
     observer.observe(document.body, {subtree:true, childList:true, characterData:true});
     ready();
   }));
+  if (page.viewportSize().width === 1440 && ["empty-title", "long-title", "saved"].includes(state)) {
+    const evidence = await previews.get(page)(page);
+    await writeFile(output + "/" + name + "-images.json", JSON.stringify(evidence, null, 2));
+    console.log(output, name, "verified 307 → 200 and decoded", evidence.length);
+  }
   await page.screenshot({ animations:"disabled", caret:"hide", path: output + "/" + name + ".png" });
   const measured = await page.evaluate(() => ({
     viewport: [innerWidth, innerHeight],
@@ -112,6 +119,8 @@ async function exercise(width) {
         },
       ]);
       const p = await ctx.newPage();
+      const images = adminImages(app.admin);
+      previews.set(p, images.preview);
       p.setDefaultTimeout(35000);
       await ctx.route("**/*", async (route) => {
         const req = route.request(),
@@ -121,7 +130,7 @@ async function exercise(width) {
         delete headers.host;
         delete headers["content-length"];
         delete headers["accept-encoding"];
-        const res = await app.admin(url.pathname + url.search, {
+        const res = await images.request(url.pathname + url.search, {
           method: req.method(),
           headers,
           body: req.postDataBuffer() ?? undefined,

@@ -1,3 +1,4 @@
+import { adminImages, checkRedirectLimits } from "./images.mjs";
 import { execFileSync } from "node:child_process";
 import { chromium, expect } from "@playwright/test";
 import assert from "node:assert/strict";
@@ -7,6 +8,7 @@ import { runtime, origin, visitor, email, temp } from "./runtime.mjs";
 
 import seed from "../seed-manifest.json" with { type: "json" };
 
+await checkRedirectLimits();
 const reference = process.env.SHOP_REFERENCE_DIST || "dist-site";
 const baseline = "https://static.example.test";
 const product = "/products/ledger-notebook";
@@ -41,6 +43,7 @@ try {
       errors.push(e.message);
       console.log("browser", e.message.slice(0, 140));
     });
+    const admin = adminImages(app.admin);
     await context.route("**/*", async (route) => {
       const req = route.request(),
         url = new URL(req.url());
@@ -56,7 +59,7 @@ try {
       delete headers["content-length"];
       delete headers.host;
       delete headers["accept-encoding"];
-      const result = await (url.origin === origin ? app.admin : app.read)(
+      const result = await (url.origin === origin ? admin.request : app.read)(
         path,
         {
           method: req.method(),
@@ -230,6 +233,12 @@ try {
           )
           .first()
           .waitFor({ state: "attached", timeout: 30000 });
+      }
+      if (width === 1440 && ["/content", "/composer"].includes(path)) {
+        const evidence = await admin.preview(page);
+        await writeFile(output + "/" + width + "-admin-" + path.slice(1) + "-images.json",
+          JSON.stringify(evidence, null, 2));
+        console.log(width, path, "verified 307 → 200 and decoded", evidence.length);
       }
       if (path === "/assets") {
         const thumbs = page.locator(".cms-asset-thumb img");
