@@ -81,7 +81,7 @@ export async function runtime(directory, bootstrap = true) {
           ]),
         ),
         ASSETS: { type: "r2", name: "shop-assets" },
-        FILES: files("dist-hosted-editor"),
+        FILES: files(process.env.SHOP_EDITOR_REFERENCE || "dist-hosted-editor"),
         MAIL: binding("fetcher", async (req) => {
           messages.push(await req.json());
           return new Response(null, { status: 204 });

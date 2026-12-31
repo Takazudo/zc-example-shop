@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { runtime, origin, temp, login } from "./runtime.mjs";
 
-const output = "test-results/editor";
+const output = process.env.SHOP_EDITOR_REFERENCE ? "test-results/editor-reference" : "test-results/editor";
 await mkdir(output, { recursive: true });
 
 const browser = await chromium.launch({
@@ -22,7 +22,25 @@ const open = async (page, path) => {
 };
 const capture = async (page, state) => {
   const name = page.viewportSize().width + "-" + state;
-  await page.screenshot({ path: output + "/" + name + ".png" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity));
+  // Wait for content placement, the Markdown surface and layout after typing.
+  await page.evaluate(() => new Promise((resolve, reject) => {
+    const deadline = setTimeout(() => {
+      observer.disconnect();
+      clearTimeout(timer);
+      reject(new Error("Editor did not settle"));
+    }, 15000);
+    let timer;
+    const ready = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { observer.disconnect(); clearTimeout(deadline); resolve(); }, 1000);
+    };
+    const observer = new MutationObserver(ready);
+    observer.observe(document.body, {subtree:true, childList:true, characterData:true});
+    ready();
+  }));
+  await page.screenshot({ animations:"disabled", caret:"hide", path: output + "/" + name + ".png" });
   const measured = await page.evaluate(() => ({
     viewport: [innerWidth, innerHeight],
     overflow: document.documentElement.scrollWidth - innerWidth,

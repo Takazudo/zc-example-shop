@@ -55,9 +55,16 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm exec zudo-composer build-site
           diff -qr dist-site/uploaded-assets ../dist-site/uploaded-assets
+          pnpm build:editor
+          mkdir -p dist-hosted-editor/styles
+          cp dist-site/assets/*.css dist-hosted-editor/styles/base.css
       - run: pnpm test:browser
         env:
           SHOP_REFERENCE_DIST: reference-host/dist-site
+      - name: Exercise the original shop editor against isolated synthetic stores
+        run: XDG_CONFIG_HOME=$PWD/test-results node tests/editor.mjs
+        env:
+          SHOP_EDITOR_REFERENCE: reference-host/dist-hosted-editor
       - name: Preserve browser comparisons for independent review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -65,6 +72,7 @@ jobs:
           path: |
             test-results/browser/
             test-results/editor/
+            test-results/editor-reference/
           if-no-files-found: error
           retention-days: 5
       - run: pnpm cf:check
