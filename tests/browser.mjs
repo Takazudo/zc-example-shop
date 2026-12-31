@@ -232,9 +232,13 @@ try {
           .waitFor({ state: "attached", timeout: 30000 });
       }
       if (path === "/assets") {
-        await expect.poll(async () => page.evaluate(() =>
-          [...document.images].filter(img => img.getBoundingClientRect().width && img.naturalWidth).length
-        ), {timeout: 20000}).toBeGreaterThan(0);
+        const thumbs = page.locator(".cms-asset-thumb img");
+        await expect(thumbs).toHaveCount(seed.pins.length, {timeout: 30000});
+        await thumbs.evaluateAll(images => Promise.all(images.map(img => {
+          img.loading = "eager";
+          return img.decode();
+        })));
+        console.log(width, "decoded shop thumbnails", await thumbs.count());
       }
       console.log(
         width,
