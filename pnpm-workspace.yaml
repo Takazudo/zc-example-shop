@@ -1,0 +1,7 @@
+strictPeerDependencies: true
+autoInstallPeers: false
+allowBuilds:
+  esbuild: true
+  workerd: true
+  "@zudo-composer/component-contract@https://codeload.github.com/Takazudo/zudo-composer/tar.gz/c0b452da075b66757c60bd0d721a47062d4354d0": true
+  "zudo-composer@https://codeload.github.com/Takazudo/zudo-composer/tar.gz/c171ae96b60e0f379b7e7994b073509edd1a2c9a": true

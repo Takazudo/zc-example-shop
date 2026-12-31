@@ -1,0 +1,118 @@
+name: Verify and deploy Nightjar Supply
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: nightjar-supply-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      hash: ${{ steps.artifact.outputs.hash }}
+    steps:
+      - name: Require same-repository develop for promotion
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && (github.head_ref != 'develop' || github.event.pull_request.head.repo.full_name != github.repository)
+        run: exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 26.15.0
+          cache: pnpm
+      - name: Lint actions
+        run: |
+          curl -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.9/actionlint_1.7.9_linux_amd64.tar.gz -o "$RUNNER_TEMP/lint.tar.gz"
+          echo "233b280d05e100837f4af1433c7b40a5dcb306e3aa68fb4f17f8a7f45a7df7b4  $RUNNER_TEMP/lint.tar.gz" | sha256sum -c -
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/lint.tar.gz" actionlint
+          "$RUNNER_TEMP/actionlint"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      - run: pnpm test:local
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Read the pinned static demo for independent comparison
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Takazudo/zudo-composer
+          ref: c171ae96b60e0f379b7e7994b073509edd1a2c9a
+          path: test-results/source
+          sparse-checkout: packages/demo-webshop
+          persist-credentials: false
+      - name: Build reference with the same locked dependencies
+        run: |
+          mkdir reference-host
+          cp -R test-results/source/packages/demo-webshop/. reference-host/
+          cp .gitignore package.json pnpm-lock.yaml pnpm-workspace.yaml reference-host/
+          cd reference-host
+          pnpm install --frozen-lockfile
+          pnpm exec zudo-composer build-site
+          diff -qr dist-site/uploaded-assets ../dist-site/uploaded-assets
+      - run: pnpm test:browser
+        env:
+          SHOP_REFERENCE_DIST: reference-host/dist-site
+      - name: Preserve browser comparisons for independent review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-review-${{ github.sha }}
+          path: |
+            test-results/browser/
+            test-results/editor/
+          if-no-files-found: error
+          retention-days: 5
+      - run: pnpm cf:check
+        env:
+          TEAMS_DB_ID: ${{ github.event_name == 'push' && vars.TEAMS_DB_ID || '' }}
+          CONTENT_DB_ID: ${{ github.event_name == 'push' && vars.CONTENT_DB_ID || '' }}
+          AUTHORING_DB_ID: ${{ github.event_name == 'push' && vars.AUTHORING_DB_ID || '' }}
+      - name: Bind package digest to verified commit
+        id: artifact
+        if: github.event_name == 'push'
+        run: |
+          digest=$(node scripts/release.mjs hash)
+          echo "hash=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.event_name == 'push'
+        with:
+          name: production-${{ github.sha }}
+          path: dist/packages/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+  deploy:
+    needs: verify
+    if: github.repository == 'Takazudo/zc-example-shop' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 26.15.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: production-${{ github.sha }}
+          path: dist/packages/
+      - name: Validate resources and recovery points, deploy and smoke test
+        run: node scripts/release.mjs deploy
+        env:
+          VERIFIED_HASH: ${{ needs.verify.outputs.hash }}
+          EXPECTED_ACCOUNT_ID: ${{ vars.EXPECTED_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TEAMS_DB_ID: ${{ vars.TEAMS_DB_ID }}
+          CONTENT_DB_ID: ${{ vars.CONTENT_DB_ID }}
+          AUTHORING_DB_ID: ${{ vars.AUTHORING_DB_ID }}
+          RECOVERY_BOOKMARKS: ${{ vars.RECOVERY_BOOKMARKS }}

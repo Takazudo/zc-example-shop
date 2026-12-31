@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "id": "initial",
+  "mutationToken": 1,
+  "status": "ready",
+  "metadata": {
+    "activeSitemap": {
+      "providerId": "sitemap-filesystem",
+      "recordId": "nightjar-supply-sitemap"
+    },
+    "collectionAttachments": [
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "site-frame"
+        },
+        "id": "frame-links",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "header-link"
+        },
+        "order": 0,
+        "target": {
+          "nodeId": "frame-header",
+          "slotId": "nav"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "site-frame"
+        },
+        "id": "frame-cart",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "cart-button"
+        },
+        "order": 1,
+        "target": {
+          "nodeId": "frame-header",
+          "slotId": "actions"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "site-frame"
+        },
+        "id": "frame-footer",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "footer"
+        },
+        "order": 2,
+        "target": {
+          "nodeId": "frame-footer",
+          "slotId": "content"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "category-page"
+        },
+        "id": "category-links",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "header-link"
+        },
+        "order": 3,
+        "target": {
+          "nodeId": "category-header",
+          "slotId": "nav"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "category-page"
+        },
+        "id": "category-cart",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "cart-button"
+        },
+        "order": 4,
+        "target": {
+          "nodeId": "category-header",
+          "slotId": "actions"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "category-page"
+        },
+        "id": "category-footer",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "footer"
+        },
+        "order": 5,
+        "target": {
+          "nodeId": "category-footer",
+          "slotId": "content"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "footer"
+        },
+        "id": "footer-links",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "footer-link"
+        },
+        "order": 6,
+        "target": {
+          "nodeId": "footer",
+          "slotId": "nav"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "home"
+        },
+        "id": "featured-product-cards-home-featured-items",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "featured-product-cards"
+        },
+        "order": 7,
+        "target": {
+          "nodeId": "home-featured",
+          "slotId": "items"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "home"
+        },
+        "id": "category-tile-shelves-items",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "category-tile"
+        },
+        "order": 8,
+        "target": {
+          "nodeId": "shelves",
+          "slotId": "items"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "catalog"
+        },
+        "id": "category-filters-catalog-filters",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "category-filters"
+        },
+        "order": 9,
+        "target": {
+          "nodeId": "catalog",
+          "slotId": "filters"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "catalog"
+        },
+        "id": "catalog-cards",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "product-card"
+        },
+        "order": 10,
+        "target": {
+          "nodeId": "catalog",
+          "slotId": "items"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "shelf-page"
+        },
+        "id": "shelf-cards",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "shelf-product-cards"
+        },
+        "order": 11,
+        "target": {
+          "nodeId": "shelf",
+          "slotId": "items"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "product-page"
+        },
+        "id": "details-heading",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "product-details-heading"
+        },
+        "order": 12,
+        "target": {
+          "nodeId": "product-details-heading",
+          "slotId": "content"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "product-page"
+        },
+        "id": "more-heading",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "more-products-heading"
+        },
+        "order": 13,
+        "target": {
+          "nodeId": "product-more-heading",
+          "slotId": "content"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "product-page"
+        },
+        "id": "related-cards",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "related-product-cards"
+        },
+        "order": 14,
+        "target": {
+          "nodeId": "product-related",
+          "slotId": "items"
+        }
+      },
+      {
+        "composition": {
+          "providerId": "files",
+          "recordId": "faq-page"
+        },
+        "id": "faq-items",
+        "mapping": {
+          "providerId": "mapping-filesystem",
+          "recordId": "faq-item"
+        },
+        "order": 15,
+        "target": {
+          "nodeId": "faq-list",
+          "slotId": "items"
+        }
+      }
+    ],
+    "componentPack": {
+      "contractVersion": 2,
+      "packId": "demo-webshop",
+      "packVersion": "1.0.0"
+    },
+    "id": "demo-webshop",
+    "name": "Nightjar Supply",
+    "providers": {
+      "compositions": [
+        {
+          "id": "files"
+        }
+      ],
+      "content": [
+        {
+          "id": "content-filesystem"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "mapping-filesystem"
+        }
+      ],
+      "sitemaps": [
+        {
+          "id": "sitemap-filesystem"
+        }
+      ]
+    },
+    "schemaVersion": 2
+  },
+  "baselineRevision": "da738e6c4397c95778c834b783750c3db15c082ec7b64bab24fc407d6d35ff27"
+}

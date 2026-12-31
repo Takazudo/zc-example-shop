@@ -1,0 +1,114 @@
+{
+  "id": "home",
+  "createdAt": "2026-09-12T00:00:00.000Z",
+  "updatedAt": "2026-09-12T00:00:00.000Z",
+  "document": {
+    "binding": {
+      "outletId": "site-frame-outlet",
+      "sourceRecordId": "site-frame"
+    },
+    "id": "home",
+    "name": "Home",
+    "root": [
+      {
+        "componentId": "shop.hero",
+        "componentVersion": 1,
+        "id": "home-hero",
+        "props": {
+          "primaryHref": "/products",
+          "secondaryHref": "/about",
+          "variant": "display"
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.section",
+        "componentVersion": 1,
+        "id": "home-new",
+        "props": {
+          "tone": "bg"
+        },
+        "slots": {
+          "content": [
+            {
+              "componentId": "shop.section-heading",
+              "componentVersion": 1,
+              "id": "home-new-heading",
+              "props": {
+                "as": "h2",
+                "eyebrow": "",
+                "intro": ""
+              },
+              "slots": {}
+            },
+            {
+              "componentId": "shop.product-grid",
+              "componentVersion": 1,
+              "id": "home-featured",
+              "props": {
+                "chips": false,
+                "defaultSort": "featured",
+                "pageSize": 4,
+                "toolbar": false
+              },
+              "slots": {}
+            }
+          ]
+        }
+      },
+      {
+        "componentId": "shop.section",
+        "componentVersion": 1,
+        "id": "home-shelves",
+        "props": {
+          "tone": "bg"
+        },
+        "slots": {
+          "content": [
+            {
+              "componentId": "shop.section-heading",
+              "componentVersion": 1,
+              "id": "home-shelves-heading",
+              "props": {
+                "as": "h2",
+                "eyebrow": "",
+                "intro": ""
+              },
+              "slots": {}
+            },
+            {
+              "componentId": "shop.grid",
+              "componentVersion": 1,
+              "id": "shelves",
+              "props": {
+                "columns": "3",
+                "gap": "lg"
+              },
+              "slots": {}
+            }
+          ]
+        }
+      },
+      {
+        "componentId": "shop.section",
+        "componentVersion": 1,
+        "id": "home-letters",
+        "props": {
+          "tone": "surface"
+        },
+        "slots": {
+          "content": [
+            {
+              "componentId": "shop.newsletter",
+              "componentVersion": 1,
+              "id": "home-newsletter",
+              "props": {},
+              "slots": {}
+            }
+          ]
+        }
+      }
+    ],
+    "schemaVersion": 2
+  }
+}

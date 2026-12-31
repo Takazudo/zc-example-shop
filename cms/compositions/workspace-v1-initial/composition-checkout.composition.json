@@ -1,0 +1,67 @@
+{
+  "id": "checkout",
+  "createdAt": "2026-09-12T00:00:00.000Z",
+  "updatedAt": "2026-09-12T00:00:00.000Z",
+  "document": {
+    "binding": {
+      "outletId": "site-frame-outlet",
+      "sourceRecordId": "site-frame"
+    },
+    "id": "checkout",
+    "name": "Checkout",
+    "root": [
+      {
+        "componentId": "shop.section-heading",
+        "componentVersion": 1,
+        "id": "checkout-heading",
+        "props": {
+          "as": "h1",
+          "eyebrow": "",
+          "intro": ""
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.split",
+        "componentVersion": 1,
+        "id": "checkout-shop-split-1",
+        "props": {
+          "ratio": "3/2"
+        },
+        "slots": {
+          "left": [
+            {
+              "componentId": "shop.checkout-form",
+              "componentVersion": 1,
+              "id": "checkout-form",
+              "props": {},
+              "slots": {}
+            }
+          ],
+          "right": [
+            {
+              "componentId": "shop.cart-summary",
+              "componentVersion": 1,
+              "id": "checkout-shop-cart-summary-2",
+              "props": {
+                "checkoutHref": "/checkout",
+                "currency": "USD",
+                "readOnly": true,
+                "shipping": 8
+              },
+              "slots": {}
+            }
+          ]
+        }
+      },
+      {
+        "componentId": "shop.demo-note",
+        "componentVersion": 1,
+        "id": "checkout-note",
+        "props": {},
+        "slots": {}
+      }
+    ],
+    "schemaVersion": 2
+  }
+}

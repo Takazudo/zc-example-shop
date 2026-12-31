@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "generation": 2,
+  "mutationToken": "20bab0b7be6b3a7fc462fc0732042d40a90164afb6bace2fc7a2cb92dc730e77",
+  "entries": [
+    {
+      "id": "entry-about",
+      "digest": "b70659b5483be7e347b2ed624bfc02e488e5bc263629edd57e34d3bf433eb217"
+    },
+    {
+      "id": "entry-brass-rule",
+      "digest": "c1879b344d2a9e8468745f4dd303bad26e825bdab570beeeac3b145f6da1a4f1"
+    },
+    {
+      "id": "entry-candle-set",
+      "digest": "e03835bef3f6dcadd06f1c1754d7c08a414c829797325c5287f5b79419cd6625"
+    },
+    {
+      "id": "entry-card-wallet",
+      "digest": "bd4460ca0e36924be99caa6cd66e64a3af2baaa53fe8a9242ac83c985370dd2e"
+    },
+    {
+      "id": "entry-carry",
+      "digest": "a50a4e5ee1a2cc4c30daa345f46a3547db3fb9f7cb78c923c81a46b01a7da730"
+    },
+    {
+      "id": "entry-cart-content",
+      "digest": "c746bef84c72e24c7899c3d15549bcb99db15634d3e10718f5b65d8489ec4ac6"
+    },
+    {
+      "id": "entry-catalog-content",
+      "digest": "545cc33970c1018da097445e01cb6f1127f7542ae0b29c4952d293040be2a35b"
+    },
+    {
+      "id": "entry-checkout-content",
+      "digest": "96c1fa8cd52d7eef31da593dc57064c6e8df3b5a0b39f1facb99e9d328f31af5"
+    },
+    {
+      "id": "entry-clip-light",
+      "digest": "0a0e69e035aae85ef8c3cef055d37613e922431fa95652abf4a8e8c3fccbfa30"
+    },
+    {
+      "id": "entry-desk",
+      "digest": "0ddfda91596a31e9ad56fb03a25b88e557296b3a07eb986d7bb06ab834095f04"
+    },
+    {
+      "id": "entry-faq-1",
+      "digest": "3d7265f52ac43aab2ccdf1bb2718e89accc812886557036425e429caeb53be44"
+    },
+    {
+      "id": "entry-faq-2",
+      "digest": "e198be6e00d0e8f9d2710c66fb47779c38f265c383d07a9d79919845b9481c75"
+    },
+    {
+      "id": "entry-faq-3",
+      "digest": "4612f911936bd9b5084a1f55ab6a2f802746e22c9115a935faa0b3c208dd215a"
+    },
+    {
+      "id": "entry-faq-4",
+      "digest": "cf3a5dd192f7e943ca49f4886587cdea20695a153c3b8e4bafee7ee7db6852a6"
+    },
+    {
+      "id": "entry-faq-5",
+      "digest": "73dc0bbe4995f349dcd770cf9b69d3b6d6c68e252910de1680ae2fc52836de88"
+    },
+    {
+      "id": "entry-faq-6",
+      "digest": "f452bca9f3f634483f5b303eb871b547bab91cd53c11b47842447683aee52ea0"
+    },
+    {
+      "id": "entry-faq-7",
+      "digest": "25955541c78bd58843f33565527d6832442675888a5e5058c00fcf949a31b423"
+    },
+    {
+      "id": "entry-faq-8",
+      "digest": "b07454bd8ee09287934405b99890b22bdffb0c8cd231821924aac8c9ade4dbdf"
+    },
+    {
+      "id": "entry-faq-content",
+      "digest": "2c06c06580045113968658ac9ce617117744668834b364bdaa4ab22dd24bd187"
+    },
+    {
+      "id": "entry-field-pen",
+      "digest": "a8b4236bc1d4430aa86c761edc8b4921d427de0a02e8feb50087f91cdc6ced7f"
+    },
+    {
+      "id": "entry-home-content",
+      "digest": "3dee7f4889366090e78a222d0b9f306b0ff143443c3360cf0f8837c7237e84d7"
+    },
+    {
+      "id": "entry-key-loop",
+      "digest": "9a410fca493af7a1f02fae9fc98b2502bac9b02e22cdd10d9c1bbacd201494e5"
+    },
+    {
+      "id": "entry-ledger-notebook",
+      "digest": "228f9b1ed5d269d71ce787dd37850cfe9704edca7bb01d5b4728051dad23ddf5"
+    },
+    {
+      "id": "entry-light",
+      "digest": "707e39e472fd6b11113ec8c4a5da0f3df715467abfc582007223ad60c70e378a"
+    },
+    {
+      "id": "entry-navigation-about",
+      "digest": "1122e154155b1bace20c3934f779e9b35d6f82a0766bcff9d12808f9e4d7b47d"
+    },
+    {
+      "id": "entry-navigation-carry",
+      "digest": "93b4fc1ff90f334ee96d764c62c0ff3d6c82342c98d0595c0169005cceb6c1c7"
+    },
+    {
+      "id": "entry-navigation-cart",
+      "digest": "e1147e907077bfce22815bec1ca822a3de482cd0f2af18521a51f3d66603ba43"
+    },
+    {
+      "id": "entry-navigation-catalog",
+      "digest": "da981babb47abc19137b3086d00e98f845b11b7c36c5a0590fcb8b9932ed507a"
+    },
+    {
+      "id": "entry-navigation-checkout",
+      "digest": "52d6a0d36b9fd900cf2f14339407fb5e1f388cf89dd4ce1146218dc53c8b87ee"
+    },
+    {
+      "id": "entry-navigation-desk",
+      "digest": "55fcd31cd95b8f9ff62031480a935f20da6d68c7cffc01cd70c824f59485aaec"
+    },
+    {
+      "id": "entry-navigation-faq",
+      "digest": "fc13d40aa3126337fb7282ed0b5c3c6aaabc9b2f92d1685314fc3b71bff3bc65"
+    },
+    {
+      "id": "entry-navigation-light",
+      "digest": "64e7a10430383045c5d1eee328683e74daaeb0b7acab67927eb83931b9feb91a"
+    },
+    {
+      "id": "entry-page-about",
+      "digest": "56da313326d91605027c1d8241a6a719666c58bd121529102694aca905f8c008"
+    },
+    {
+      "id": "entry-page-cart",
+      "digest": "5b378dee2a8254e3598d5b1c8755c482c0501cafbe25df903130120c10e9a81c"
+    },
+    {
+      "id": "entry-page-catalog",
+      "digest": "776ca0a18faae46feb743cceb8616b4be06bfb875ef91a8e690e8c2ef4485664"
+    },
+    {
+      "id": "entry-page-checkout",
+      "digest": "c0f993e6ef7a65a9f21277ea0cdada8d3707e8c074e351e3603fa15174bb3876"
+    },
+    {
+      "id": "entry-page-faq",
+      "digest": "5b27810b27f615fc89ef806b29df21f96324b5878a40f2e6fda10fe73c972f22"
+    },
+    {
+      "id": "entry-page-home",
+      "digest": "707664c1fae66d1c739fc2f59e1823d4c0cb5e22384eaeb5e49ceaa6dc3c0c42"
+    },
+    {
+      "id": "entry-pocket-torch",
+      "digest": "bd2cb502f056bdc62ce16ebf4e0b240a4951d065fbcadd08a5e705c54694fa31"
+    },
+    {
+      "id": "entry-rain-cape",
+      "digest": "25367c639d078b2f0018a464333c529e2db2a776c141c2602029eae76f2d9a0d"
+    },
+    {
+      "id": "entry-site-copy",
+      "digest": "23ba9bbcce75e1dae2321ba5bad5c787a2418ead8fbfd9b2a401a56b42d2eab1"
+    },
+    {
+      "id": "entry-slate-tray",
+      "digest": "1b75b9074998f883fe80d3dd10b6a43c67ba150b7441b1ebb1ff11259abde449"
+    },
+    {
+      "id": "entry-sling-pouch",
+      "digest": "6a5e9b2f5e89b797c2da9308e26e63a661fd0220fe0f12e50d7230d11605b3ae"
+    },
+    {
+      "id": "entry-wick-lamp",
+      "digest": "bf79430b38fc13d50f835e6afb1ca0bb267b0b1ec6011addb80e6cf7dfffa871"
+    },
+    {
+      "id": "meta",
+      "digest": "b255ca7253ef36ec344aec94031102fe0f8a270aab37dea1b6e0a1b6138eaacf"
+    },
+    {
+      "id": "model-about",
+      "digest": "40bde24844fb67c76e2f85e78906a57048ee909cf1d991cdf936e95b89f1890e"
+    },
+    {
+      "id": "model-cart-content",
+      "digest": "9aae126dd3949393cf3b7a22b9f014d7221306224227d4b00285bfb1f46d32ad"
+    },
+    {
+      "id": "model-catalog-content",
+      "digest": "20e11766262becc9c4c1a77902ab662573d6e52591da51d386b67ebec3a71554"
+    },
+    {
+      "id": "model-categories",
+      "digest": "cbb0fcb083b47ce9b7bca7741d9a6253e3b891c086de2388fcb28d671c22f0fd"
+    },
+    {
+      "id": "model-checkout-content",
+      "digest": "f1775333664cf2a7d6b869e381a2801816a1028e9068518ac23f3e7d1c9406e6"
+    },
+    {
+      "id": "model-faq",
+      "digest": "70b4839ec162422563f82c1791d6e6d3f2465d7a17bd1a03340069b90b3a549e"
+    },
+    {
+      "id": "model-faq-content",
+      "digest": "b5bc5dc4c8d42f54734d9de09a7b17d97860a24794a8a606fb57d94dac25a84a"
+    },
+    {
+      "id": "model-home-content",
+      "digest": "0132e365f5970b02d46502f3988830eeb1300aa090bf94834605b00fa8b66105"
+    },
+    {
+      "id": "model-navigation-links",
+      "digest": "a7418c8bcf404f1245cb57631c545037e868a97f11fbdb6a5d8b5cc86cd12f73"
+    },
+    {
+      "id": "model-page-copy",
+      "digest": "a4b5432bb131626df56601f5264132039313f86a654a6c0c82bcff038e38cc71"
+    },
+    {
+      "id": "model-products",
+      "digest": "bd330827385cb3563e77aa76f4d63309415c1c71ea8d770b10db1213829f1a3e"
+    },
+    {
+      "id": "model-site-copy",
+      "digest": "41165830e39dae32c7701fdd8a64716bc8ddd465ff0b99efc624e49d4aed15c4"
+    }
+  ]
+}

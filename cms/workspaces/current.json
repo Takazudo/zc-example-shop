@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "generation": 3,
+  "mutationToken": "4ef3b5aec8be01388d407894077925a4b01b6bd9745ee33278b95372d8e05cbf",
+  "entries": [
+    {
+      "id": "initial",
+      "digest": "35c9844229dcc660b363dd93dd52a717657f0eb5a306fe34155a6cbcf604a801"
+    },
+    {
+      "id": "meta",
+      "digest": "e4140d448ab60722bc20524268d58c26c493f4a913b55c2e2e0883c2a31a69c2"
+    },
+    {
+      "id": "selection",
+      "digest": "d75ff487736d32dcf7cfd181caf65ca09b171ecc2fbeca9e63640aea9205d3e2"
+    }
+  ]
+}
