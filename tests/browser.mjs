@@ -76,7 +76,7 @@ try {
       });
     });
     for (const path of seed.paths) {
-      const pair = [];
+      const pair = [], images = [];
       for (const host of [baseline, visitor]) {
         await page.goto(host + path);
         await page.locator("h1").first().waitFor({ timeout: 8000 });
@@ -93,7 +93,7 @@ try {
           const css = getComputedStyle(document.documentElement);
           const metrics = [
             ...document.querySelectorAll(
-              "h1,h2,p,img,nav a,button,input,textarea",
+              "h1,h2,h3,p,img,nav a,button,input,textarea,select,summary,[data-slug],.text-shop-price,.text-shop-accent",
             ),
           ]
             .filter((e) => e.getBoundingClientRect().width > 0)
@@ -113,6 +113,12 @@ try {
                 s.color,
                 s.padding,
                 s.margin,
+                s.backgroundColor,
+                s.borderRadius,
+                s.outline,
+                s.letterSpacing,
+                s.fontWeight,
+                el.scrollHeight,
               ];
             });
           return {
@@ -122,7 +128,7 @@ try {
           };
         });
         pair.push(measured);
-        await page.screenshot({
+        images.push(await page.screenshot({
           path:
             output +
             "/" +
@@ -133,10 +139,11 @@ try {
             (path.slice(1).replaceAll("/", "_") || "home") +
             ".png",
           fullPage: true,
-        });
+        }));
       }
-      const match = JSON.stringify(pair[0]) === JSON.stringify(pair[1]);
-      reports.push({ revision, reference, width, height, locale, path, match, pair });
+      const pixels = images[0].equals(images[1]);
+      const match = pixels && JSON.stringify(pair[0]) === JSON.stringify(pair[1]);
+      reports.push({ revision, reference, width, height, locale, path, match, pixels, pair });
       console.log(
         width,
         path,
@@ -152,11 +159,19 @@ try {
     for (const host of [baseline, visitor]) {
       await page.goto(host + "/products");
       const desk = page.getByRole("button", {name: "Desk", exact: true});
-      await desk.click();
+      await page.getByRole("combobox").selectOption("price-asc");
+      await expect(page).toHaveURL(/sort=price-asc/);
+      await page.keyboard.press("Shift+Tab");
+      await desk.focus();
+      await expect(desk).toHaveCSS("outline-width", "2px");
+      await expect(desk).toHaveCSS("outline-offset", "2px");
+      await page.keyboard.press("Enter");
       await expect(desk).toHaveAttribute("aria-pressed", "true");
       await page.getByRole("searchbox").fill("Ledger");
       await expect(page.locator('a[href="/products/ledger-notebook"]').first()).toBeVisible();
-      await expect(page.locator('a[href="/products/brass-rule"]')).toHaveCount(0);
+      await expect(page.locator('a[href="/products/brass-rule"]')).toBeHidden();
+      await page.goto(host + "/products/field-pen");
+      await expect(page.locator("span.text-shop-accent").first()).toBeVisible();
       await page.goto(host + "/products/rain-cape");
       await expect(page.getByRole("button", {name:"Sold out"})).toBeDisabled();
       await page.goto(host + product);
@@ -168,7 +183,8 @@ try {
       await page.locator('[aria-label^="Decrease quantity"]').click();
       await expect(total).toHaveText("$24.00");
       await page.goto(host + "/checkout");
-      await expect(page.locator("body")).toContainText("$24.00");
+      await expect(page.locator('[data-total="subtotal"]')).toHaveText("$24.00");
+      await expect(page.locator('[data-total="total"]')).toHaveText("$32.00");
       await page.goto(host + "/faq");
       await page.locator("summary").first().click();
       await expect(page.locator("details[open]")).toHaveCount(1);
@@ -214,6 +230,11 @@ try {
           )
           .first()
           .waitFor({ state: "attached", timeout: 30000 });
+      }
+      if (path === "/assets") {
+        await expect.poll(async () => page.evaluate(() =>
+          [...document.images].filter(img => img.getBoundingClientRect().width && img.naturalWidth).length
+        ), {timeout: 20000}).toBeGreaterThan(0);
       }
       console.log(
         width,

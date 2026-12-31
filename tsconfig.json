@@ -22,7 +22,7 @@
   },
   "include": [
     "components",
-    "site-project.ts",
+    "*.ts",
     "__tests__"
   ]
 }
