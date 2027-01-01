@@ -197,7 +197,11 @@ async function exercise(width, locale) {
     await title(page).fill("A local draft for review");
     await save(page).click();
     await saved(page).waitFor();
+    const toast = page.locator(".cms-toast");
+    await expect(toast).toHaveText(ja ? "下書きを保存しました" : "Draft saved");
     await capture(page, "saved");
+    // Keep the save confirmation in the saved state only, outside the next dialog.
+    await expect(toast).toHaveText("", { timeout: 10000 });
     if (width === 390)
       await page.getByRole("button", { name: ja ? "ナビゲーションを開く" : "Open navigation" }).click();
     await page.getByRole("button", { name: ja ? /^下書き 1$/ : /^Drafts 1$/ }).click();
