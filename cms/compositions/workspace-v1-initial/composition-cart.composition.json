@@ -1,0 +1,55 @@
+{
+  "id": "cart",
+  "createdAt": "2026-09-12T00:00:00.000Z",
+  "updatedAt": "2026-09-12T00:00:00.000Z",
+  "document": {
+    "binding": {
+      "outletId": "site-frame-outlet",
+      "sourceRecordId": "site-frame"
+    },
+    "id": "cart",
+    "name": "Cart",
+    "root": [
+      {
+        "componentId": "shop.section-heading",
+        "componentVersion": 1,
+        "id": "cart-heading",
+        "props": {
+          "as": "h1",
+          "eyebrow": "",
+          "intro": ""
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.cart-page",
+        "componentVersion": 1,
+        "id": "cart-lines",
+        "props": {
+          "emptyHref": "/products"
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.cart-summary",
+        "componentVersion": 1,
+        "id": "cart-shop-cart-summary-1",
+        "props": {
+          "checkoutHref": "/checkout",
+          "currency": "USD",
+          "readOnly": false,
+          "shipping": 8
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.demo-note",
+        "componentVersion": 1,
+        "id": "cart-note",
+        "props": {},
+        "slots": {}
+      }
+    ],
+    "schemaVersion": 2
+  }
+}

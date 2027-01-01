@@ -1,0 +1,42 @@
+{
+  "name": "demo-webshop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nightjar Supply production host",
+  "exports": {
+    "./components": "./components/pack.ts",
+    "./host-document": "./host-document.ts"
+  },
+  "scripts": {
+    "dev": "zudo-composer dev",
+    "generate": "zudo-composer generate",
+    "build:site": "zudo-composer build-site",
+    "test": "vitest run",
+    "check": "node scripts/check.mjs && tsc --noEmit && vitest run && zudo-composer generate --check",
+    "build:editor": "zudo-composer build-hosted-editor --root . --authoring /projects/zc-example-shop/api/authoring --workspace zc-example-shop-hosted --account-link Team=/team --account-link 'Sign out=post:/signout'",
+    "build": "pnpm build:site && pnpm build:editor && node scripts/build.mjs && node scripts/package.mjs",
+    "test:local": "XDG_CONFIG_HOME=$PWD/test-results node tests/local.mjs",
+    "test:browser": "XDG_CONFIG_HOME=$PWD/test-results node tests/browser.mjs && XDG_CONFIG_HOME=$PWD/test-results node tests/editor.mjs",
+    "cf:check": "XDG_CONFIG_HOME=$PWD/test-results node scripts/package.mjs --check",
+    "actionlint": "actionlint"
+  },
+  "devDependencies": {
+    "@takazudo/zfb": "10.2.1",
+    "@testing-library/dom": "^10.4.2",
+    "@types/node": "^26.6.11",
+    "@zudo-composer/component-contract": "git+https://github.com/Takazudo/zudo-composer.git#c0b452da075b66757c60bd0d721a47062d4354d0",
+    "jsdom": "^29.1.1",
+    "vitest": "^5.1.2",
+    "zudo-composer": "git+https://github.com/Takazudo/zudo-composer.git#d76da72308d9f46046f4f20eaef0748971b67404",
+    "miniflare": "5.20261217.1",
+    "cf": "1.4.0",
+    "@playwright/test": "1.66.1",
+    "typescript": "7.1.2",
+    "esbuild": "0.27.4"
+  },
+  "engines": {
+    "node": "26.15.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist*/
+.cloudflare/
+.wrangler/
+.zudo-site-project/
+test-results/
+.env*
+!.env.production.example
+!.env.production
+.dev.vars*
+*.log
