@@ -16,8 +16,6 @@ const detail =
   "/content?provider=content-filesystem&model=products&entry=ledger-notebook";
 const title = (page) =>
   page.getByRole("textbox", { name: "Name", exact: true });
-const save = (page) =>
-  page.getByRole("button", { name: "Save draft", exact: true });
 const open = async (page, path) => {
   await page.goto(origin + path, { waitUntil: "domcontentloaded" });
 };
@@ -108,6 +106,12 @@ const capture = async (page, state) => {
 async function exercise(width, locale) {
   const opening = locale === "ja" ? "プロジェクトを開いています…" : "Opening the project…";
   const retry = locale === "ja" ? "再試行" : "Try again";
+  const ja = locale === "ja";
+  const action = ja ? "公開" : "Publish";
+  const saveName = ja ? "下書きを保存" : "Save draft";
+  const button = (scope, name) => scope.getByRole("button", { name, exact: true });
+  const save = p => button(p, saveName);
+  const saved = p => p.locator(".cms-save-hint").filter({ hasText: ja ? "下書き保存済み" : "Draft saved" });
   const app = await runtime(await temp());
   let page;
   try {
@@ -192,43 +196,81 @@ async function exercise(width, locale) {
     await capture(page, "long-title");
     await title(page).fill("A local draft for review");
     await save(page).click();
-    await page.getByText("Draft saved", { exact: true }).first().waitFor();
+    await saved(page).waitFor();
     await capture(page, "saved");
     if (width === 390)
-      await page.getByRole("button", { name: "Open navigation" }).click();
-    await page.getByRole("button", { name: /^Drafts/ }).click();
-    const publish = page.getByRole("button", { name: "Publish…" });
+      await page.getByRole("button", { name: ja ? "ナビゲーションを開く" : "Open navigation" }).click();
+    await page.getByRole("button", { name: ja ? /^下書き 1$/ : /^Drafts 1$/ }).click();
+    async function activateWithKeyboard(control) {
+      for (let step = 0; step < 15; step++) {
+        if (await control.evaluate((el) => el === document.activeElement)) break;
+        await page.keyboard.press("Tab");
+      }
+      await expect(control).toBeFocused();
+      await page.keyboard.press("Enter");
+    }
+    const publish = page.getByRole("button", { name: action + "…" });
     if (width === 390) {
       // The native modal is above the narrow drawer's inert main region.
       await expect(publish).toBeVisible();
       await capture(page, "drafts");
-      for (let step = 0; step < 15; step++) {
-        if (await publish.evaluate((el) => el === document.activeElement)) break;
-        await page.keyboard.press("Tab");
-      }
-      await expect(publish).toBeFocused();
-      await page.keyboard.press("Enter");
+      await activateWithKeyboard(publish);
     } else {
       await capture(page, "drafts");
       await publish.click();
     }
-    const review = page.getByRole("dialog", { name: "Publish", exact: true });
+    const review = page.getByRole("dialog", { name: action, exact: true });
     await expect(
-      review.getByRole("button", { name: "Publish", exact: true }),
+      review.getByRole("button", { name: action, exact: true }),
     ).toBeEnabled({ timeout: 15000 });
+    await expect(review).toContainText(ja
+      ? "公開すると、1件のエントリーに変更が反映されます。"
+      : "1 entry changes in the published content.");
     await capture(page, "review");
-    await page.keyboard.press("Escape");
-    const collapse = page.getByRole("button", { name: "Collapse sidebar" });
+    const product = "/products/ledger-notebook";
+    const draft = "A local draft for review";
+    expect(await (await app.read(product)).text()).not.toContain(draft);
+    if (width === 390) await activateWithKeyboard(button(review, action));
+    else await button(review, action).click();
+    await page.getByText(ja ? "CMS に公開しました" : "Published to the CMS", { exact: true }).waitFor();
+    expect(await (await app.read(product)).text()).toContain(draft);
+    console.log(width, locale, saveName, action, "→ synthetic visitor verified");
+    const collapse = page.getByRole("button", { name: ja ? "サイドバーを閉じる" : "Collapse sidebar" });
     if (width === 390 && (await collapse.isVisible())) await collapse.click();
     await title(page).fill("Unsaved in the first browser");
     const other = await make(cookie);
     await open(other, detail);
     await title(other).fill("Saved in the second browser");
     await save(other).click();
-    await other.getByText("Draft saved", { exact: true }).first().waitFor();
+    await saved(other).waitFor();
     await save(page).click();
-    await page.getByRole("dialog", { name: "Changed in two places" }).waitFor();
+    const conflict = page.getByRole("dialog", {
+      name: ja ? "同じ項目が別の場所でも変更されました" : "Changed in two places",
+    });
+    await expect(conflict).toBeVisible({ timeout: 15000 });
+    await expect(conflict).toContainText(ja ? "自分の入力内容" : "Your text");
+    await expect(conflict).toContainText(ja ? "別の場所で保存された内容" : "Saved elsewhere");
+    await expect(save(conflict)).toBeVisible();
     await capture(page, "conflict");
+    await button(conflict, ja ? "編集を続ける" : "Keep editing").click();
+    await expect(title(page)).toHaveValue("Unsaved in the first browser");
+
+    const historyName = ja ? "履歴" : "History";
+    await button(other, historyName).click();
+    const history = other.getByRole("dialog", { name: historyName, exact: true });
+    const compare = history.getByRole("button", {
+      name: ja ? /^第[0-9]+版と比較$/ : /^Compare version [0-9]+$/,
+    }).first();
+    await compare.click();
+    await expect(history.getByRole("table")).toContainText("Saved in the second browser");
+    await expect(history.getByRole("table")).toContainText(draft);
+    await expect(history.getByRole("button", {
+      name: ja ? /^第[0-9]+版を復元$/ : /^Restore version [0-9]+$/,
+    }).first()).toBeEnabled();
+    await capture(other, "history");
+    await other.keyboard.press("Escape");
+    await expect(history).toBeHidden();
+    console.log(width, locale, "conflict resolved locally,", historyName, "comparison verified");
     await open(other, "/content?provider=content-filesystem&model=products");
     await other.getByRole("button", { name: /^Add entry/ }).click();
     await title(other).waitFor();

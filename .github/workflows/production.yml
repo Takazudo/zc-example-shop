@@ -42,7 +42,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: Takazudo/zudo-composer
-          ref: ad333037117c5352ceb56763edb7aa289834ffcb
+          ref: d76da72308d9f46046f4f20eaef0748971b67404
           path: test-results/source
           sparse-checkout: packages/demo-webshop
           persist-credentials: false

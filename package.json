@@ -28,7 +28,7 @@
     "@zudo-composer/component-contract": "git+https://github.com/Takazudo/zudo-composer.git#c0b452da075b66757c60bd0d721a47062d4354d0",
     "jsdom": "^29.1.1",
     "vitest": "^5.1.2",
-    "zudo-composer": "git+https://github.com/Takazudo/zudo-composer.git#ad333037117c5352ceb56763edb7aa289834ffcb",
+    "zudo-composer": "git+https://github.com/Takazudo/zudo-composer.git#d76da72308d9f46046f4f20eaef0748971b67404",
     "miniflare": "5.20261217.1",
     "cf": "1.4.0",
     "@playwright/test": "1.66.1",
