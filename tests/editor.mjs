@@ -23,7 +23,9 @@ const open = async (page, path) => {
 };
 const previews = new WeakMap();
 const capture = async (page, state) => {
-  const name = page.viewportSize().width + "-" + state;
+  const width = page.viewportSize().width;
+  const locale = await page.evaluate(() => navigator.language);
+  const name = width + (locale === (width === 390 ? "ja" : "en") ? "" : "-" + locale) + "-" + state;
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity));
   // Wait for content placement, the Markdown surface and layout after typing.
@@ -49,6 +51,12 @@ const capture = async (page, state) => {
   }
   await page.screenshot({ animations:"disabled", caret:"hide", path: output + "/" + name + ".png" });
   const measured = await page.evaluate(() => ({
+    locale: navigator.language,
+    documentLanguage: document.documentElement.lang,
+    // Keep the actual chrome language visible even when the host content is English.
+    controlsText: [...document.querySelectorAll("button,h1,[role=alert]")]
+      .filter(el => el.getBoundingClientRect().width > 0)
+      .map(el => el.getAttribute("aria-label") || el.textContent.trim()),
     viewport: [innerWidth, innerHeight],
     overflow: document.documentElement.scrollWidth - innerWidth,
     controls: [
@@ -97,16 +105,18 @@ const capture = async (page, state) => {
     })),
   );
 };
-async function exercise(width) {
+async function exercise(width, locale) {
+  const opening = locale === "ja" ? "プロジェクトを開いています…" : "Opening the project…";
+  const retry = locale === "ja" ? "再試行" : "Try again";
   const app = await runtime(await temp());
   let page;
   try {
     await app.setup();
     const cookie = await login(app);
-    const make = async (cookie) => {
+    const make = async (cookie, firstBundle) => {
       const ctx = await browser.newContext({
         viewport: { width, height: width === 390 ? 844 : 900 },
-        locale: width === 390 ? "ja" : "en",
+        locale,
         colorScheme: "light",
       });
       await ctx.addCookies([
@@ -127,6 +137,12 @@ async function exercise(width) {
           url = new URL(req.url());
         if (url.origin !== origin) return route.abort();
         const headers = await req.allHeaders();
+        if (firstBundle && /^\/assets\/bootstrap-[\w-]+\.js$/.test(url.pathname)) {
+          const pending = firstBundle;
+          firstBundle = undefined;
+          await pending;
+          return route.fulfill({ status: 503, body: "" });
+        }
         delete headers.host;
         delete headers["content-length"];
         delete headers["accept-encoding"];
@@ -146,9 +162,30 @@ async function exercise(width) {
       });
       return p;
     };
-    page = await make(cookie);
-    await open(page, detail);
-    await title(page).waitFor();
+    // Delay and fail the first editor bootstrap chunk so both opening and retry are observable.
+    const gate = Promise.withResolvers();
+    page = await make(cookie, gate.promise);
+    try {
+      await open(page, detail);
+      await page.getByText(opening, { exact: true }).first().waitFor();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await capture(page, "opening");
+    } finally {
+      gate.resolve();
+    }
+    const again = page.getByRole("button", { name: retry, exact: true });
+    await again.waitFor();
+    await expect(page.getByRole("heading", {
+      name: locale === "ja" ? "エディターを開けませんでした" : "The editor could not be opened",
+      exact: true,
+    })).toBeVisible();
+    await expect(page.getByRole("alert")).toContainText(locale === "ja"
+      ? "エディターの一部を読み込めませんでした。" : "Part of the editor did not load.");
+    await capture(page, "retry");
+    await again.click();
+    await expect(title(page)).toHaveValue("Ledger Notebook A5", {timeout: 30000});
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    console.log(width, locale, opening, retry, "→ Ledger Notebook A5");
     await title(page).fill("");
     await capture(page, "empty-title");
     await title(page).fill("A long title for the next product ".repeat(10));
@@ -234,7 +271,8 @@ async function exercise(width) {
   }
 }
 try {
-  for (const width of [390, 1440]) await exercise(width);
+  for (const width of [390, 1440])
+    for (const locale of ["ja", "en"]) await exercise(width, locale);
 } finally {
   await browser.close();
 }

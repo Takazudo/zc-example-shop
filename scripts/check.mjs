@@ -5,19 +5,19 @@ const read = (p) => readFileSync(p, "utf8");
 const pkg = JSON.parse(read("package.json"));
 assert.equal(process.versions.node, pkg.engines.node);
 const git = "git+https://github.com/Takazudo/zudo-composer.git#";
-const tool = "c171ae96b60e0f379b7e7994b073509edd1a2c9a";
+const tool = "ad333037117c5352ceb56763edb7aa289834ffcb";
 const contract = "c0b452da075b66757c60bd0d721a47062d4354d0";
 assert.equal(pkg.devDependencies["zudo-composer"], git + tool);
 assert.equal(
   pkg.devDependencies["@zudo-composer/component-contract"],
   git + contract,
 );
-assert.equal(pkg.devDependencies["@takazudo/zfb"], "10.1.0");
+assert.equal(pkg.devDependencies["@takazudo/zfb"], "10.2.1");
 assert.equal(
   JSON.parse(read("node_modules/zudo-composer/package.json")).peerDependencies[
     "@takazudo/zfb"
   ],
-  "10.1.0",
+  "10.1.0 || 10.2.0 || 10.2.1",
 );
 assert.doesNotMatch(
   read("pnpm-lock.yaml") + read("package.json"),

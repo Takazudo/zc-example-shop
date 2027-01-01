@@ -219,9 +219,10 @@ try {
         await page
           .locator("main h1")
           .filter({ visible: true })
-          .filter({ hasNotText: "Opening the project" })
+          .filter({ hasNotText: /Opening the project|プロジェクトを開いています/ })
           .first()
           .waitFor({ timeout: 30000 });
+        await expect(page.locator("html")).toHaveAttribute("lang", locale);
         await page
           .getByText(
             path === "/content"
