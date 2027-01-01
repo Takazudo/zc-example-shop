@@ -1,0 +1,76 @@
+{
+  "id": "about-page",
+  "createdAt": "2026-09-12T00:00:00.000Z",
+  "updatedAt": "2026-09-12T00:00:00.000Z",
+  "document": {
+    "binding": {
+      "outletId": "site-frame-outlet",
+      "sourceRecordId": "site-frame"
+    },
+    "id": "about-page",
+    "name": "About page",
+    "root": [
+      {
+        "componentId": "shop.section-heading",
+        "componentVersion": 1,
+        "id": "about-heading",
+        "props": {
+          "as": "h1",
+          "eyebrow": "",
+          "intro": ""
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.split",
+        "componentVersion": 1,
+        "id": "about-page-shop-split-1",
+        "props": {
+          "ratio": "1/1"
+        },
+        "slots": {
+          "left": [
+            {
+              "componentId": "shop.image",
+              "componentVersion": 1,
+              "id": "about-image",
+              "props": {
+                "aspect": "4/3"
+              },
+              "slots": {}
+            }
+          ],
+          "right": [
+            {
+              "componentId": "shop.prose",
+              "componentVersion": 1,
+              "id": "about-body",
+              "props": {},
+              "slots": {}
+            }
+          ]
+        }
+      },
+      {
+        "componentId": "shop.section",
+        "componentVersion": 1,
+        "id": "about-contact",
+        "props": {
+          "tone": "bg"
+        },
+        "slots": {
+          "content": [
+            {
+              "componentId": "shop.contact-form",
+              "componentVersion": 1,
+              "id": "about-form",
+              "props": {},
+              "slots": {}
+            }
+          ]
+        }
+      }
+    ],
+    "schemaVersion": 2
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "catalog",
+  "createdAt": "2026-09-12T00:00:00.000Z",
+  "updatedAt": "2026-09-12T00:00:00.000Z",
+  "document": {
+    "binding": {
+      "outletId": "site-frame-outlet",
+      "sourceRecordId": "site-frame"
+    },
+    "id": "catalog",
+    "name": "Catalog",
+    "root": [
+      {
+        "componentId": "shop.section-heading",
+        "componentVersion": 1,
+        "id": "catalog-heading",
+        "props": {
+          "as": "h1",
+          "eyebrow": "",
+          "intro": ""
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.product-grid",
+        "componentVersion": 1,
+        "id": "catalog",
+        "props": {
+          "chips": true,
+          "defaultSort": "featured",
+          "pageSize": 8,
+          "toolbar": true
+        },
+        "slots": {}
+      }
+    ],
+    "schemaVersion": 2
+  }
+}

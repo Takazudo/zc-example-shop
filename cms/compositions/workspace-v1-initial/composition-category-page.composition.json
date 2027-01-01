@@ -1,0 +1,62 @@
+{
+  "id": "category-page",
+  "createdAt": "2026-09-12T00:00:00.000Z",
+  "updatedAt": "2026-09-12T00:00:00.000Z",
+  "document": {
+    "id": "category-page",
+    "name": "Category page",
+    "publication": {
+      "kind": "global-template",
+      "outlet": {
+        "id": "category-page-outlet",
+        "label": "Main content",
+        "target": {
+          "parentId": "category-main",
+          "slotId": "content"
+        }
+      }
+    },
+    "root": [
+      {
+        "componentId": "shop.header",
+        "componentVersion": 1,
+        "id": "category-header",
+        "props": {
+          "brand": "Nightjar Supply",
+          "brandHref": "/"
+        },
+        "slots": {}
+      },
+      {
+        "componentId": "shop.container",
+        "componentVersion": 1,
+        "id": "category-frame-main",
+        "props": {
+          "width": "page"
+        },
+        "slots": {
+          "content": [
+            {
+              "componentId": "shop.category-body",
+              "componentVersion": 1,
+              "id": "category-main",
+              "props": {},
+              "slots": {}
+            }
+          ]
+        }
+      },
+      {
+        "componentId": "shop.stack",
+        "componentVersion": 1,
+        "id": "category-footer",
+        "props": {
+          "align": "stretch",
+          "gap": "md"
+        },
+        "slots": {}
+      }
+    ],
+    "schemaVersion": 2
+  }
+}
